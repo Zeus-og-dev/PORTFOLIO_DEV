@@ -22,9 +22,9 @@ const keyframes: Keyframe[] = [
   { x: 0.42, y: 0, scale: 1, camZ: 9, camY: 0, ring: 0, dim: 0, bloom: 0.9, spin: 0 },
   // about – shape moves left, skill orbit ring appears
   {
-    x: -0.45,
+    x: -0.55,
     y: 0.02,
-    scale: 1.05,
+    scale: 1.0,
     camZ: 8.2,
     camY: 0.3,
     ring: 1,
@@ -46,8 +46,18 @@ const keyframes: Keyframe[] = [
     bloom: 0.6,
     spin: 3.9,
   },
-  // contact – shapes converge, glow rises
-  { x: 0, y: 0.42, scale: 0.95, camZ: 8, camY: 0.2, ring: 0.6, dim: 0.3, bloom: 1.3, spin: 5.2 },
+  // contact – glows brighter, settles bottom-left beside the short info card
+  {
+    x: -0.74,
+    y: -0.45,
+    scale: 0.7,
+    camZ: 8,
+    camY: 0.2,
+    ring: 0.6,
+    dim: 0.25,
+    bloom: 1.3,
+    spin: 5.2,
+  },
 ]
 
 /** Smoothed, per-frame values read by every 3D object. */
@@ -84,12 +94,12 @@ export function updateRig(delta: number, width: number, height: number, instant:
 
   const target = {
     x: narrow ? 0 : mix('x') * halfW,
-    y: narrow ? halfH * 0.36 : mix('y') * halfH,
+    y: narrow ? halfH * 0.46 : mix('y') * halfH,
     scale: mix('scale') * (narrow ? 0.62 : 1),
     camZ,
     camY: mix('camY'),
     ring: mix('ring'),
-    dim: narrow ? Math.max(mix('dim'), 0.35) : mix('dim'),
+    dim: narrow ? Math.max(mix('dim'), 0.4) : mix('dim'),
     bloom: mix('bloom'),
     spin: mix('spin'),
     mx: sceneState.mouseX,

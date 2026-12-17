@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { FallbackBackground } from './components/FallbackBackground'
 import { Footer } from './components/Footer'
 import { Loader } from './components/Loader'
 import { Navbar } from './components/Navbar'
-import { hasWebGL, detectTier } from './hooks/usePerformanceTier'
+import { detectTier, probeGpu } from './hooks/usePerformanceTier'
 import { useMouseParallax } from './hooks/useMouseParallax'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
@@ -24,23 +25,30 @@ const Scene = lazy(() =>
   }),
 )
 
+// Capability checks run once, before the first render, so devices without a usable GPU
+// skip the loading screen entirely.
+const tier = detectTier()
+const gpu = probeGpu()
+// CPU-rendered WebGL (SwiftShader/llvmpipe) takes seconds just to compile shaders, so those
+// devices get the lightweight CSS background instead. Add ?3d=1 to the URL to force the 3D scene.
+const forced = new URLSearchParams(window.location.search).get('3d') === '1'
+const use3d = gpu.supported && (!gpu.software || forced)
+if (!use3d) markReady()
+
 export default function App() {
   const reduced = useReducedMotion()
   const [theme] = useTheme()
-  const [tier] = useState(detectTier)
-  const [webgl] = useState(hasWebGL)
   const [mountScene, setMountScene] = useState(false)
+  // Users who prefer reduced motion get a static scene that only redraws on scroll.
+  const staticScene = reduced
 
   useSmoothScroll(!reduced)
   useStageTracking()
-  useMouseParallax(!reduced && tier === 'high')
+  useMouseParallax(!staticScene && tier === 'high')
 
   useEffect(() => {
     setProgress(15)
-    if (!webgl) {
-      markReady()
-      return
-    }
+    if (!use3d) return
     // Let the page paint first, then start fetching the 3D chunk.
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 50))
     const handle = idle(() => setMountScene(true))
@@ -50,7 +58,7 @@ export default function App() {
       window.clearTimeout(failsafe)
       if (window.cancelIdleCallback) window.cancelIdleCallback(handle)
     }
-  }, [webgl])
+  }, [])
 
   return (
     <>
@@ -60,10 +68,11 @@ export default function App() {
       <Loader />
 
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
-        {webgl && mountScene && (
-          <ErrorBoundary onError={markReady}>
+        {!use3d && <FallbackBackground />}
+        {use3d && mountScene && (
+          <ErrorBoundary onError={markReady} fallback={<FallbackBackground />}>
             <Suspense fallback={null}>
-              <Scene tier={tier} reduced={reduced} theme={theme} />
+              <Scene tier={tier} reduced={staticScene} theme={theme} />
             </Suspense>
           </ErrorBoundary>
         )}

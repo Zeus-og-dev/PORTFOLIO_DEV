@@ -9,7 +9,7 @@ export const SECTION_IDS = ['hero', 'about', 'projects', 'experience', 'contact'
 
 /**
  * Converts scroll position into a continuous "stage" number (0…4) that drives the
- * persistent 3D scene. Stage i is reached when section i's top is ~40% down the viewport.
+ * persistent 3D scene. Stage i is reached when section i is centred (short sections) or at the top (tall ones).
  */
 export function useStageTracking() {
   useEffect(() => {
@@ -21,8 +21,11 @@ export function useStageTracking() {
       anchors = SECTION_IDS.map((id, i) => {
         const el = document.getElementById(id)
         if (!el || i === 0) return 0
-        const top = el.getBoundingClientRect().top + window.scrollY
-        return Math.min(Math.max(0, top - vh * 0.4), max)
+        const rect = el.getBoundingClientRect()
+        const top = rect.top + window.scrollY
+        // Short sections count as "reached" when centred; tall ones when their top hits the viewport top.
+        const anchor = top + Math.min(0, (rect.height - vh) / 2)
+        return Math.min(Math.max(0, anchor), max)
       })
     }
 

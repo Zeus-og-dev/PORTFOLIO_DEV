@@ -3,6 +3,7 @@ import { Component, type ReactNode } from 'react'
 interface Props {
   children: ReactNode
   onError?: () => void
+  fallback?: ReactNode
 }
 
 /** If WebGL/3D fails for any reason, the page keeps working without the scene. */
@@ -19,6 +20,6 @@ export class ErrorBoundary extends Component<Props, { failed: boolean }> {
   }
 
   render() {
-    return this.state.failed ? null : this.props.children
+    return this.state.failed ? (this.props.fallback ?? null) : this.props.children
   }
 }

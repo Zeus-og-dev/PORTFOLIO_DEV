@@ -7,7 +7,7 @@ import { useLoadState } from '../three/loadState'
 export function Loader() {
   const { progress, ready } = useLoadState()
   const [shown, setShown] = useState(0)
-  const [gone, setGone] = useState(false)
+  const [gone, setGone] = useState(ready) // already ready at mount (no 3D) → never show the loader
   const value = useRef({ v: 0 })
 
   useEffect(() => {

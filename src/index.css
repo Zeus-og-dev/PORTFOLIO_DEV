@@ -1,5 +1,38 @@
 @import 'tailwindcss';
 
+/* Self-hosted variable fonts (latin subset, SIL OFL – see public/fonts). Preloaded from index.html. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+}
+/* Metric-matched fallbacks so the swap doesn't shift the layout */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 93%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 /* ---------- Design tokens (dark is the default theme) ---------- */
 :root {
   color-scheme: dark;
@@ -40,8 +73,9 @@
   --color-accent-2: var(--accent-2);
   --color-on-accent: var(--on-accent);
   --color-glass: var(--glass);
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Space Grotesk Variable', 'Space Grotesk Fallback', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -210,4 +244,17 @@ dialog.project-dialog::backdrop {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+@keyframes fallback-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 5%, 0) scale(1.08);
+  }
+}
+.fallback-glow {
+  animation: fallback-drift 22s ease-in-out infinite;
 }

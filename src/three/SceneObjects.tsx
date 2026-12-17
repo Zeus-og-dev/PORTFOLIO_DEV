@@ -1,6 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import type { Group } from 'three'
+import type { Tier } from '../hooks/usePerformanceTier'
 import { Core } from './Core'
 import { Orbiters } from './Orbiters'
 import type { Palette } from './palette'
@@ -8,6 +9,7 @@ import { rig } from './rig'
 import { SkillRing } from './SkillRing'
 
 interface Props {
+  quality: Tier
   palette: Palette
   motion: number
   orbiterCount: number
@@ -16,7 +18,7 @@ interface Props {
 }
 
 /** Everything that travels together through the page: core, orbiters, skill ring, shadow catcher. */
-export function SceneObjects({ palette, motion, orbiterCount, shadows, isDark }: Props) {
+export function SceneObjects({ quality, palette, motion, orbiterCount, shadows, isDark }: Props) {
   const group = useRef<Group>(null)
 
   useFrame(() => {
@@ -30,7 +32,7 @@ export function SceneObjects({ palette, motion, orbiterCount, shadows, isDark }:
 
   return (
     <group ref={group}>
-      <Core palette={palette} motion={motion} />
+      <Core palette={palette} motion={motion} quality={quality} />
       <Orbiters palette={palette} motion={motion} count={orbiterCount} />
       <SkillRing palette={palette} motion={motion} />
       {shadows && (

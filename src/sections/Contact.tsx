@@ -62,7 +62,7 @@ export function Contact() {
           className="text-center [&>p]:mx-auto"
         />
         <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-[1fr_1.4fr]">
-          <div className="glass rounded-3xl p-6 sm:p-8" data-reveal>
+          <div className="glass self-start rounded-3xl p-6 sm:p-8" data-reveal>
             <p className="text-muted mb-6 leading-relaxed">
               Have a project, role or idea in mind? Send a message or reach out directly.
             </p>

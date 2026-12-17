@@ -1,15 +1,18 @@
 import { Environment, Lightformer, PerformanceMonitor, useProgress } from '@react-three/drei'
 import { Canvas, invalidate, useFrame } from '@react-three/fiber'
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { PCFShadowMap } from 'three'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { Tier } from '../hooks/usePerformanceTier'
 import type { Theme } from '../hooks/useTheme'
-import { Effects } from './Effects'
 import { markReady, setProgress } from './loadState'
 import { palettes } from './palette'
 import { Particles } from './Particles'
 import { SceneDriver } from './SceneDriver'
 import { SceneObjects } from './SceneObjects'
 import { subscribeScene } from './sceneState'
+
+// Post-processing is only needed on capable devices – keep it out of the low-tier download.
+const Effects = lazy(() => import('./Effects').then((m) => ({ default: m.Effects })))
 
 interface SceneProps {
   tier: Tier
@@ -123,13 +126,18 @@ function Rendered({ tier, reduced, theme }: SceneProps) {
       </Environment>
       <SceneObjects
         palette={palette}
+        quality={tier}
         motion={motion}
         orbiterCount={high ? 6 : 4}
         shadows={high && !reduced}
         isDark={isDark}
       />
       <Particles count={high ? 450 : 110} color={palette.particle} motion={motion} />
-      {high && isDark && <Effects />}
+      {high && isDark && !reduced && (
+        <Suspense fallback={null}>
+          <Effects />
+        </Suspense>
+      )}
       <ProgressBridge />
       <ReadySignal />
       {reduced && <DemandInvalidator />}
@@ -149,7 +157,11 @@ export default function Scene(props: SceneProps) {
       frameloop={reduced ? 'demand' : 'always'}
       camera={{ position: [0, 0, 9], fov: 45, near: 0.1, far: 60 }}
       gl={{ antialias: tier === 'high', powerPreference: 'high-performance' }}
-      onCreated={() => setProgress(70)}
+      onCreated={({ gl }) => {
+        // fiber v8 defaults to PCFSoftShadowMap, which three has removed (it warns every frame).
+        gl.shadowMap.type = PCFShadowMap
+        setProgress(70)
+      }}
     >
       <PerformanceMonitor
         onChange={({ factor }) =>

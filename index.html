@@ -11,6 +11,20 @@
     <meta name="author" content="Alex Morgan" />
     <meta name="theme-color" content="#05070d" />
     <link rel="canonical" href="https://example.com/" />
+    <link
+      rel="preload"
+      href="/fonts/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph / Twitter  (edit the URLs once you know your domain) -->
@@ -55,9 +69,45 @@
         if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
       } catch (e) {}
     </script>
+    <style>
+      html {
+        background: #05070d;
+      }
+      html[data-theme='light'] {
+        background: #f3f6fb;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: inherit;
+      }
+      #boot p {
+        margin: 0;
+        font:
+          500 0.875rem system-ui,
+          sans-serif;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #9aa8bf;
+        animation: boot 1.2s ease-in-out infinite alternate;
+      }
+      @keyframes boot {
+        from {
+          transform: scaleX(0.3);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot" aria-hidden="true"><p>Loading…</p></div>
+    </div>
     <noscript>
       <p style="padding: 2rem; color: #e6edf7; font-family: sans-serif">
         This portfolio uses JavaScript for its 3D scene. Contact: hello@example.com
