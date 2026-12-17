@@ -12,11 +12,10 @@ interface Props {
 export function ProjectCard({ project, index, onOpen }: Props) {
   const ref = useRef<HTMLButtonElement>(null)
   const reduced = useReducedMotion()
-  const canTilt = () => !reduced && window.matchMedia('(hover: hover)').matches
 
   const onMove = (e: PointerEvent<HTMLButtonElement>) => {
     const el = ref.current
-    if (!el || !canTilt()) return
+    if (!el || reduced || e.pointerType === 'touch') return
     const r = el.getBoundingClientRect()
     const px = (e.clientX - r.left) / r.width
     const py = (e.clientY - r.top) / r.height
@@ -47,8 +46,6 @@ export function ProjectCard({ project, index, onOpen }: Props) {
       onBlur={reset}
       aria-haspopup="dialog"
       aria-label={`${project.title}: ${project.summary} Open details.`}
-      data-reveal
-      data-delay={String((index % 2) * 0.12)}
       className="tilt glass group relative flex flex-col overflow-hidden rounded-3xl text-left"
     >
       {/* Cover art – generated, decorative */}

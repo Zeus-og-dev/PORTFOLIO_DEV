@@ -16,7 +16,12 @@ export function Projects() {
         <SectionHeading id="projects-title" eyebrow="Selected work" title="Projects" />
         <ul className="grid gap-8 md:grid-cols-2">
           {projects.map((project, i) => (
-            <li key={project.id} className="flex [&>button]:w-full">
+            <li
+              key={project.id}
+              className="flex [&>button]:w-full"
+              data-reveal
+              data-delay={String((i % 2) * 0.12)}
+            >
               <ProjectCard project={project} index={i} onOpen={(p) => setActive(p)} />
             </li>
           ))}

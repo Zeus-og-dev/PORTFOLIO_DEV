@@ -153,15 +153,11 @@ export default function Scene(props: SceneProps) {
   return (
     <Canvas
       dpr={dpr}
-      shadows={tier === 'high' && !reduced}
+      shadows={tier === 'high' && !reduced ? { enabled: true, type: PCFShadowMap } : false}
       frameloop={reduced ? 'demand' : 'always'}
       camera={{ position: [0, 0, 9], fov: 45, near: 0.1, far: 60 }}
       gl={{ antialias: tier === 'high', powerPreference: 'high-performance' }}
-      onCreated={({ gl }) => {
-        // fiber v8 defaults to PCFSoftShadowMap, which three has removed (it warns every frame).
-        gl.shadowMap.type = PCFShadowMap
-        setProgress(70)
-      }}
+      onCreated={() => setProgress(70)}
     >
       <PerformanceMonitor
         onChange={({ factor }) =>
