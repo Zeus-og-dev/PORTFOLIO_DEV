@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alex Morgan — Frontend Developer &amp; Creative Technologist</title>
+    <meta
+      name="description"
+      content="Portfolio of Alex Morgan, a frontend developer building fast, accessible and immersive web experiences with React, TypeScript and Three.js."
+    />
+    <meta name="author" content="Alex Morgan" />
+    <meta name="theme-color" content="#05070d" />
+    <link rel="canonical" href="https://example.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Twitter  (edit the URLs once you know your domain) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alex Morgan" />
+    <meta property="og:title" content="Alex Morgan — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Fast, accessible and immersive web experiences with React, TypeScript and Three.js."
+    />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:image" content="https://example.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Alex Morgan portfolio: a glowing 3D shape on a dark background"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alex Morgan — Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Fast, accessible and immersive web experiences with React, TypeScript and Three.js."
+    />
+    <meta name="twitter:image" content="https://example.com/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alex Morgan",
+        "jobTitle": "Frontend Developer",
+        "url": "https://example.com/",
+        "sameAs": ["https://github.com/example", "https://www.linkedin.com/in/example"]
+      }
+    </script>
+
+    <!-- Apply the saved theme before first paint (dark is the default) -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; color: #e6edf7; font-family: sans-serif">
+        This portfolio uses JavaScript for its 3D scene. Contact: hello@example.com
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
