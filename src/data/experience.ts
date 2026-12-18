@@ -8,21 +8,15 @@ export interface Experience {
 // ✏️  PLACEHOLDER experience – newest first.
 export const experience: Experience[] = [
   {
-    company: 'Acme Labs',
-    role: 'Senior Frontend Developer',
-    period: '2023 – Present',
-    impact: 'Led the migration to a design system that cut UI delivery time by 35%.',
+    company: 'Freelance',
+    role: 'FullStack Developer',
+    period: '2023 – 2025',
+    impact: 'Worked on various freelance projects, developing responsive web applications using modern frontend and backend technologies. Collaborated with clients to understand their requirements and deliver high-quality solutions. Implemented best practices for performance optimization and accessibility.',
   },
   {
-    company: 'Globex Corp',
+    company: 'ANMsoft Technologies Pvt. Ltd.',
     role: 'Frontend Developer',
-    period: '2020 – 2023',
-    impact: 'Rebuilt the customer portal in React, improving Core Web Vitals by 50%.',
-  },
-  {
-    company: 'Initech Studio',
-    role: 'Junior Web Developer',
-    period: '2018 – 2020',
-    impact: 'Shipped 15+ marketing sites and interactive campaigns for global brands.',
-  },
+    period: '2025 – Present',
+    impact: 'Developed and maintained responsive web applications using React and TypeScript, ensuring cross-browser compatibility and optimal performance. Collaborated with UX/UI designers to implement user-friendly interfaces and enhance user experience. Implemented state management solutions and optimized application performance through code splitting and lazy loading techniques.',
+  }
 ]

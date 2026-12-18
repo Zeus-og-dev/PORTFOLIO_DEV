@@ -1,5 +1,5 @@
 export const contact = {
-  email: 'hello@example.com', // PLACEHOLDER – used for mailto: and displayed on the page
+  email: 'tmaji435@gmail.com', // PLACEHOLDER – used for mailto: and displayed on the page
   socials: [
     { label: 'GitHub', url: 'https://github.com/example' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/example' },

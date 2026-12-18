@@ -24,7 +24,7 @@ export function About() {
           <SectionHeading
             id="about-title"
             eyebrow="About"
-            title="Crafting the web in three dimensions"
+            title="Crafting the web in 3D and motion."
           />
           <div className="glass rounded-3xl p-6 sm:p-8" data-reveal>
             {profile.bio.map((p) => (
@@ -61,7 +61,7 @@ export function About() {
                       >
                         <span
                           aria-hidden="true"
-                          className="from-accent to-accent-2 text-on-accent flex h-7 min-w-7 items-center justify-center rounded-full bg-gradient-to-br px-1 text-[0.65rem] font-bold"
+                          className="from-accent to-accent-2 text-on-accent flex h-7 min-w-7 items-center justify-center rounded-full bg-linear-to-br px-1 text-[0.65rem] font-bold"
                         >
                           {s.short}
                         </span>

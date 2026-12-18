@@ -96,7 +96,7 @@ export function Contact() {
             data-delay="0.1"
           >
             {/* Honeypot */}
-            <div aria-hidden="true" className="absolute -left-[9999px]">
+            <div aria-hidden="true" className="absolute left-[-9999px]">
               <label>
                 Company
                 <input type="text" name="company" tabIndex={-1} autoComplete="off" />

@@ -8,51 +8,36 @@ export interface Project {
   githubUrl?: string
   /** Two CSS colors used to draw the generated cover art */
   colors: [string, string]
+  image?: string
+  status?: 'in-progress' | 'paused' | 'completed'
 }
 
 // ✏️  PLACEHOLDER projects – replace titles, text and links with your own (3–6 recommended).
 export const projects: Project[] = [
   {
-    id: 'nebula-dashboard',
-    title: 'Nebula Dashboard',
-    summary: 'Real-time analytics dashboard with live charts and role-based views.',
+    id: 'nike-ui',
+    title: 'Nike UI Redesign',
+    summary: 'A redesign of the Nike website with a focus on accessibility and performance. Implemented a responsive design system and optimized images for faster load times.',
     description:
-      'An analytics platform handling thousands of events per second. Built with a normalized Redux store, virtualized tables and WebSocket streaming. Cut time-to-insight for the ops team by 40%.',
-    tech: ['React', 'TypeScript', 'Redux Toolkit', 'D3'],
-    liveUrl: 'https://example.com',
-    githubUrl: 'https://github.com/example/nebula-dashboard',
-    colors: ['#22d3ee', '#0e7490'],
+      'This project involved a complete overhaul of the Nike website, focusing on improving accessibility and performance. I implemented a responsive design system that adapts to various screen sizes and devices. Additionally, I optimized images and assets to ensure faster load times, enhancing the overall user experience.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    liveUrl: 'https://nike-ui-three.vercel.app/',
+    githubUrl: 'https://github.com/Zeus-og-dev/Nike-Ui',
+    colors: ['#111827', '#F59E0B'],
+    image: '/images/projects/nike-ui.png',
+    status: 'completed',
   },
   {
-    id: 'orbit-store',
-    title: 'Orbit Store',
-    summary: 'E-commerce storefront with a 3D product viewer and instant search.',
+    id: 'portfolio',
+    title: 'Portfolio Website',
+    summary: 'A personal portfolio website showcasing my projects and skills. Built with React and Tailwind CSS, featuring smooth animations and responsive design.',
     description:
-      'Headless storefront with an interactive 3D product configurator and sub-second search. Lighthouse performance score of 96 on mobile thanks to code-splitting and lazy-loaded 3D.',
-    tech: ['Next.js', 'Three.js', 'R3F', 'Stripe'],
-    liveUrl: 'https://example.com',
-    githubUrl: 'https://github.com/example/orbit-store',
-    colors: ['#8b5cf6', '#4c1d95'],
-  },
-  {
-    id: 'pulse-chat',
-    title: 'Pulse Chat',
-    summary: 'Encrypted team chat with offline support and optimistic updates.',
-    description:
-      'A progressive web app for team messaging with end-to-end encryption, offline queueing and optimistic UI. Used daily by 2,000+ people.',
-    tech: ['React', 'WebSockets', 'IndexedDB', 'PWA'],
-    githubUrl: 'https://github.com/example/pulse-chat',
-    colors: ['#34d399', '#065f46'],
-  },
-  {
-    id: 'shader-lab',
-    title: 'Shader Lab',
-    summary: 'Playground for GLSL shaders with live editing and sharing.',
-    description:
-      'An in-browser editor for fragment shaders with hot reload, uniform controls and shareable links. Ships as an open-source library on npm.',
-    tech: ['GLSL', 'WebGL', 'TypeScript', 'Vite'],
-    liveUrl: 'https://example.com',
-    githubUrl: 'https://github.com/example/shader-lab',
-    colors: ['#f472b6', '#9d174d'],
-  },
+      'This portfolio website serves as a showcase of my projects and skills. It is built using React and Tailwind CSS, providing a modern and responsive design. The site features smooth animations and transitions, enhancing the user experience while navigating through different sections.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Three.js', 'React Three Fiber'],
+    liveUrl: 'https://portfolio-dev-bay-nu.vercel.app/',
+    githubUrl: 'https://github.com/Zeus-og-dev/PORTFOLIO_DEV',
+    colors: ['#1E3A8A', '#FBBF24'],
+    image: '/images/projects/portfolio.png',
+    status: 'completed',
+  }
 ]

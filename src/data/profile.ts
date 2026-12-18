@@ -2,7 +2,7 @@
 // Everything marked PLACEHOLDER is sample content.
 
 export const profile = {
-  name: 'Alex Morgan', // PLACEHOLDER
+  name: 'Tanmay Maji', // PLACEHOLDER
   role: 'Frontend Developer', // PLACEHOLDER
   tagline: 'I build fast, expressive interfaces for the web.', // PLACEHOLDER
   bio: [
@@ -10,8 +10,8 @@ export const profile = {
     'Lately I have been exploring real-time 3D on the web with Three.js and React Three Fiber, blending creative coding with solid engineering practices.',
   ], // PLACEHOLDER
   highlights: [
-    { value: '5+', label: 'Years experience' },
-    { value: '30+', label: 'Projects shipped' },
+    { value: '1+', label: 'Years experience' },
+    { value: '12+', label: 'Projects shipped' },
     { value: '95+', label: 'Lighthouse score' },
   ], // PLACEHOLDER
   location: 'Remote · Earth', // PLACEHOLDER

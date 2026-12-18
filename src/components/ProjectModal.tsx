@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { Project } from '../data/projects'
+import { StatusBadge } from './StatusBadge'
 import { startScroll, stopScroll } from '../hooks/useSmoothScroll'
 
 interface Props {
@@ -32,11 +33,23 @@ export function ProjectModal({ project, onClose }: Props) {
       data-lenis-prevent
       className="project-dialog bg-surface text-fg border-line m-auto max-h-[90svh] w-[min(92vw,42rem)] overflow-y-auto rounded-3xl border p-0 shadow-2xl"
     >
-      <div
-        aria-hidden="true"
-        className="h-40"
-        style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}
-      />
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className="relative h-40 overflow-hidden sm:h-56"
+          style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}
+        >
+          {project.image && (
+            <img
+              src={project.image}
+              alt=""
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+        </div>
+        <StatusBadge status={project.status} />
+      </div>
       <div className="p-6 sm:p-8">
         <div className="mb-4 flex items-start justify-between gap-4">
           <h3 id="project-title" className="text-3xl font-bold">

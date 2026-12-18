@@ -1,6 +1,7 @@
 import { useRef, type PointerEvent } from 'react'
 import type { Project } from '../data/projects'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { StatusBadge } from './StatusBadge'
 
 interface Props {
   project: Project
@@ -48,30 +49,45 @@ export function ProjectCard({ project, index, onOpen }: Props) {
       aria-label={`${project.title}: ${project.summary} Open details.`}
       className="tilt glass group relative flex flex-col overflow-hidden rounded-3xl text-left"
     >
-      {/* Cover art – generated, decorative */}
-      <span
-        aria-hidden="true"
-        className="relative block h-48 overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}
-      >
+      {/* Cover art – project image if provided, otherwise generated; decorative */}
+      <span className="relative block">
         <span
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgb(255 255 255 / .35) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .35) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-        <span
-          className="tilt-layer absolute top-1/2 left-1/2 -mt-14 -ml-14 h-28 w-28 rotate-12 rounded-2xl border-2 border-white/70 bg-white/10"
-          style={{ '--z': '50px' } as React.CSSProperties}
-        />
-        <span
-          className="tilt-layer font-display absolute right-5 bottom-3 text-6xl font-bold text-white/85"
-          style={{ '--z': '30px' } as React.CSSProperties}
+          aria-hidden="true"
+          className="relative block h-48 overflow-hidden"
+          style={{ background: `linear-gradient(135deg, ${c1}, ${c2})` }}
         >
-          {String(index + 1).padStart(2, '0')}
+          {project.image ? (
+            <img
+              src={project.image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <>
+              <span
+                className="absolute inset-0 opacity-30"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(rgb(255 255 255 / .35) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .35) 1px, transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }}
+              />
+              <span
+                className="tilt-layer absolute top-1/2 left-1/2 -mt-14 -ml-14 h-28 w-28 rotate-12 rounded-2xl border-2 border-white/70 bg-white/10"
+                style={{ '--z': '50px' } as React.CSSProperties}
+              />
+              <span
+                className="tilt-layer font-display absolute right-5 bottom-3 text-6xl font-bold text-white/85"
+                style={{ '--z': '30px' } as React.CSSProperties}
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </>
+          )}
         </span>
+        <StatusBadge status={project.status} />
       </span>
 
       <span
